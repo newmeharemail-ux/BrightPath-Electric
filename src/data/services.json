@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "residential",
+    "title": "Residential Electrical",
+    "shortTitle": "Residential",
+    "icon": "house",
+    "excerpt": "Panel upgrades, wiring repairs, lighting, and EV chargers — done right the first time.",
+    "description": "From flickering lights to full panel upgrades, we keep your home safe and powered. Every job is done to code, inspected, and backed by our workmanship guarantee.",
+    "heroImage": "/images/services/residential.svg",
+    "services": [
+      "Panel upgrades & replacements",
+      "Wiring repairs & rewiring",
+      "Outlet & switch installation",
+      "Lighting design & installation",
+      "Ceiling fan installation",
+      "Smart home wiring",
+      "EV charger installation"
+    ],
+    "benefits": [
+      "Safe, code-compliant work",
+      "Upfront transparent pricing",
+      "Clean, courteous technicians"
+    ],
+    "cta": "Get a residential quote"
+  },
+  {
+    "slug": "commercial",
+    "title": "Commercial Electrical",
+    "shortTitle": "Commercial",
+    "icon": "building",
+    "excerpt": "Tenant improvements, office wiring, and lighting retrofits that keep business running.",
+    "description": "We help businesses of every size — from offices to retail — with dependable electrical systems that meet code and minimize downtime.",
+    "heroImage": "/images/services/commercial.svg",
+    "services": [
+      "Tenant improvements",
+      "Office & retail wiring",
+      "Lighting retrofits (LED)",
+      "Emergency lighting systems",
+      "Power distribution & panels",
+      "Preventive maintenance"
+    ],
+    "benefits": [
+      "Minimal downtime for your business",
+      "Energy-saving lighting solutions",
+      "Certified & insured for commercial work"
+    ],
+    "cta": "Get a commercial quote"
+  },
+  {
+    "slug": "emergency",
+    "title": "24/7 Emergency Service",
+    "shortTitle": "Emergency",
+    "icon": "siren",
+    "excerpt": "Power outages, sparks, and burning smells — a live electrician answers, day or night.",
+    "description": "Electrical emergencies don't wait, and neither do we. Our on-call team responds around the clock to protect your home, family, and business.",
+    "heroImage": "/images/services/emergency.svg",
+    "services": [
+      "Complete power outages",
+      "Sparkling outlets & switches",
+      "Burning smells from panels",
+      "Tripping breakers & fuses",
+      "Exposed or damaged wiring",
+      "Flood-affected electrical systems"
+    ],
+    "benefits": [
+      "Live person answers, 24/7",
+      "Fast response to your door",
+      "Immediate safety assessment"
+    ],
+    "cta": "Call the emergency line"
+  }
+]

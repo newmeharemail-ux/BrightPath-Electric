@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.netlify/
+
+# Astro
+.astro/
+*debug.log
+
+# Env
+.env
+.env.production
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.local
+
+# GitHub Pages gh-pages deploy branch tooling
+docs/.cache/
+
+# Agent/local tooling
+.opencode/

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "stats-years",
+    "value": "15",
+    "suffix": "+",
+    "label": "Years Experience",
+    "source": "In business since 2010"
+  },
+  {
+    "id": "stats-jobs",
+    "value": "5,000",
+    "suffix": "+",
+    "label": "Jobs Completed",
+    "source": "Residential & commercial"
+  },
+  {
+    "id": "stats-emergency",
+    "value": "24/7",
+    "suffix": "",
+    "label": "Emergency Service",
+    "source": "Live electrician on call"
+  }
+]

@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  icon: string;
+  title: string;
+  description: string;
+  link: string;
+  linkLabel?: string;
+}
+
+const { icon, title, description, link, linkLabel = 'Learn More' } = Astro.props;
+---
+
+<article class="card group flex h-full flex-col">
+  <span class="inline-flex h-14 w-14 items-center justify-center rounded-md bg-electric/10 text-electric transition-colors group-hover:bg-electric group-hover:text-white">
+    <Icon name={icon} size={28} aria-hidden="true" />
+  </span>
+  <h3 class="mt-5 text-xl font-semibold">{title}</h3>
+  <p class="mt-2 flex-1 text-warm leading-relaxed">{description}</p>
+  <a href={url(link)} class="mt-4 inline-flex items-center gap-1.5 font-semibold text-electric hover:underline">
+    {linkLabel}
+    <Icon name="arrow-right" size={16} aria-hidden="true" />
+  </a>
+</article>

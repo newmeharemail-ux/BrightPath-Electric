@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import EmergencyBar from '../../components/EmergencyBar.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import Icon from '../../components/Icon.astro';
+import site from '../../data/site.json';
+import services from '../../data/services.json';
+import { url } from '../../lib/url';
+---
+
+<BaseLayout
+  title="Services"
+  description="Residential, commercial, and 24/7 emergency electrical services — licensed, insured, and done right."
+  canonical={url('/services')}
+>
+  <Hero
+    variant="inner"
+    eyebrow="Services"
+    title="Electrical Services for Every Need"
+    subtitle="Residential, commercial, and emergency electrical work — performed by licensed, insured electricians who show up on time."
+    primary={{ label: 'Get a Free Quote', href: '/contact' }}
+    secondary={{ label: '24/7 Emergency', href: site.company.emergencyPhoneHref }}
+  />
+
+  <EmergencyBar />
+
+  <section class="section">
+    <div class="container-site space-y-3xl">
+      {
+        services.map((s, index) => (
+          <article class:list={['grid items-center gap-8 lg:grid-cols-2', index % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : '']}>
+            <img
+              src={url(s.heroImage)}
+              alt={`${s.title} services`}
+              class="w-full rounded-md shadow-md"
+              loading="lazy"
+            />
+            <div>
+              <p class="section-kicker">
+                <Icon name={s.icon} size={18} aria-hidden="true" />
+                {s.shortTitle}
+              </p>
+              <h2 class="section-title mt-3">{s.title}</h2>
+              <p class="mt-4 text-lg text-warm">{s.excerpt}</p>
+              <ul class="mt-6 grid gap-2 sm:grid-cols-2">
+                {
+                  s.services.slice(0, 6).map((item) => (
+                    <li class="flex items-start gap-2">
+                      <Icon name="check" size={18} class="mt-0.5 shrink-0 text-success" aria-hidden="true" />
+                      <span class="text-sm font-medium">{item}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+              <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href={url(`/services/${s.slug}`)} class="btn-primary">
+                  Learn More
+                </a>
+                <a href={site.company.phoneHref} class="btn-secondary">
+                  Call {site.company.phone}
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <CTABanner
+    title="Not sure which service you need?"
+    subtext="Tell us about your job and we'll recommend the right solution — free, no obligation."
+    primary={{ label: 'Get a Free Quote', href: '/contact' }}
+  />
+</BaseLayout>

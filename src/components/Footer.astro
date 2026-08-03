@@ -1,0 +1,143 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+import services from '../data/services.json';
+import { url } from '../lib/url';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-navy text-gray-300">
+  <div class="container-site grid gap-2xl py-3xl md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <Logo theme="dark" />
+      <p class="mt-4 text-sm leading-relaxed text-gray-300">
+        {site.company.tagline}. {site.company.description}
+      </p>
+      <ul class="mt-4 flex items-center gap-3">
+        {
+          site.social.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${site.company.name} on ${s.label}`}
+                class="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-navy-light text-white transition-colors hover:bg-electric"
+              >
+                {
+                  s.label === 'Facebook' && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                    </svg>
+                  )
+                }
+                {
+                  s.label === 'Instagram' && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>
+                  )
+                }
+                {
+                  s.label === 'LinkedIn' && (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                      <rect width="4" height="12" x="2" y="9" />
+                      <circle cx="4" cy="4" r="2" />
+                    </svg>
+                  )
+                }
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <nav aria-label="Footer — quick links">
+      <h3 class="font-heading text-sm font-semibold uppercase tracking-wide text-white">Quick Links</h3>
+      <ul class="mt-4 space-y-2 text-sm">
+        {
+          site.nav.map((item) => (
+            <li>
+              <a href={url(item.href)} class="transition-colors hover:text-safety">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav aria-label="Footer — services">
+      <h3 class="font-heading text-sm font-semibold uppercase tracking-wide text-white">Services</h3>
+      <ul class="mt-4 space-y-2 text-sm">
+        {
+          services.map((service) => (
+            <li>
+              <a href={url(`/services/${service.slug}`)} class="transition-colors hover:text-safety">
+                {service.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <h3 class="font-heading text-sm font-semibold uppercase tracking-wide text-white">Contact</h3>
+      <ul class="mt-4 space-y-3 text-sm">
+        <li>
+          <a href={site.company.phoneHref} class="inline-flex items-center gap-2 hover:text-safety">
+            <Icon name="phone" size={16} aria-hidden="true" />
+            {site.company.phone}
+          </a>
+        </li>
+        <li>
+          <a href={site.company.emergencyPhoneHref} class="inline-flex items-center gap-2 font-semibold text-safety hover:underline">
+            <Icon name="siren" size={16} aria-hidden="true" />
+            24/7 Emergency: {site.company.emergencyPhone}
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${site.company.email}`} class="inline-flex items-center gap-2 hover:text-safety">
+            <Icon name="mail" size={16} aria-hidden="true" />
+            {site.company.email}
+          </a>
+        </li>
+        <li class="inline-flex items-start gap-2">
+          <Icon name="map-pin" size={16} class="mt-0.5 shrink-0" aria-hidden="true" />
+          <span>
+            {site.company.address.street}
+            <br />
+            {site.company.address.city}, {site.company.address.state} {site.company.address.zip}
+          </span>
+        </li>
+      </ul>
+      <div class="mt-4">
+        <h4 class="text-sm font-semibold text-white">Hours</h4>
+        <ul class="mt-2 space-y-1 text-xs">
+          {
+            site.company.hours.map((h) => (
+              <li class="flex justify-between gap-4">
+                <span>{h.days}</span>
+                <span class={h.days === 'Emergencies' ? 'font-semibold text-safety' : ''}>{h.time}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-navy-light">
+    <div class="container-site flex flex-col gap-2 py-6 text-xs text-gray-400 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {year} {site.company.name}. All rights reserved.</p>
+      <p class="font-medium text-gray-300">{site.company.license}</p>
+    </div>
+  </div>
+</footer>

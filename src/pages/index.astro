@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import EmergencyBar from '../components/EmergencyBar.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import StatsBar from '../components/StatsBar.astro';
+import TrustBlock from '../components/TrustBlock.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import services from '../data/services.json';
+import stats from '../data/stats.json';
+import projects from '../data/projects.json';
+import testimonials from '../data/testimonials.json';
+import { url } from '../lib/url';
+
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Electrician',
+  name: site.company.name,
+  image: new URL(url('/images/og-cover.svg'), Astro.site).toString(),
+  telephone: site.company.phone,
+  email: site.company.email,
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.company.address.street,
+    addressLocality: site.company.address.city,
+    addressRegion: site.company.address.state,
+    postalCode: site.company.address.zip,
+    addressCountry: 'US',
+  },
+  openingHours: ['Mo-Fr 07:00-18:00', 'Sa 08:00-14:00'],
+  areaServed: site.serviceArea.map((city) => ({ '@type': 'City', name: city })),
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '5.0',
+    reviewCount: '214',
+  },
+});
+---
+
+<BaseLayout title={site.company.name} structuredData={structuredData}>
+  <Hero
+    variant="home"
+    eyebrow="Licensed · Insured · Trusted Locals"
+    title="Reliable Electrical Services for Your Home & Business"
+    subtitle="From urgent repairs to full panel upgrades, our licensed electricians show up on time and do the job right the first time."
+    primary={{ label: 'Get a Free Quote', href: '/contact' }}
+    secondary={{ label: 'Call (555) 123-4567', href: site.company.phoneHref }}
+    badges={[
+      { icon: 'badge-check', label: 'Licensed & Insured' },
+      { icon: 'siren', label: '24/7 Emergency Service' },
+      { icon: 'shield-check', label: 'Free Written Quotes' },
+    ]}
+  />
+
+  <EmergencyBar />
+
+  <section class="section">
+    <div class="container-site">
+      <p class="section-kicker">Our services</p>
+      <h2 class="section-title mt-3">Electrical services done right</h2>
+      <p class="mt-4 max-w-2xl text-lg text-warm">
+        Whatever the job — residential, commercial, or an emergency — we handle it safely and to code.
+      </p>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {
+          services.map((s) => (
+            <ServiceCard icon={s.icon} title={s.title} description={s.excerpt} link={`/services/${s.slug}`} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <StatsBar stats={stats} />
+
+  <TrustBlock />
+
+  <section class="section bg-gray-light">
+    <div class="container-site">
+      <p class="section-kicker">Featured work</p>
+      <h2 class="section-title mt-3">Recent projects we're proud of</h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          projects.map((p) => (
+            <ProjectCard
+              title={p.title}
+              location={p.location}
+              type={p.type}
+              image={p.image}
+              meta={p.meta}
+              link={p.link}
+            />
+          ))
+        }
+      </div>
+      <p class="mt-8">
+        <a href={url('/services')} class="inline-flex items-center gap-2 font-semibold text-electric hover:underline">
+          Explore all services
+          <Icon name="arrow-right" size={18} aria-hidden="true" />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-site">
+      <p class="section-kicker">What our customers say</p>
+      <h2 class="section-title mt-3">Trusted by hundreds of neighbors</h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          testimonials.slice(0, 3).map((t) => (
+            <TestimonialCard quote={t.quote} name={t.name} location={t.location} rating={t.rating} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy text-white">
+    <div class="container-site grid items-center gap-2xl lg:grid-cols-2">
+      <div>
+        <p class="eyebrow text-safety">About us</p>
+        <h2 class="section-title mt-3 text-white">Your neighbors, your electricians</h2>
+        <p class="mt-5 text-lg leading-relaxed text-gray-200">
+          For {site.company.yearsInBusiness} years, {site.company.name} has served {site.company.address.city} and
+          the surrounding area with honest pricing and craftsmanship we stand behind. Licensed, insured, and
+          local — we treat every home like our own.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={url('/about')} class="btn-primary">Learn Our Story</a>
+          <a href={url('/contact')} class="btn-secondary border-white text-white hover:bg-white hover:text-navy">
+            Get a Free Quote
+          </a>
+        </div>
+      </div>
+      <img
+        src={url('/images/about/team.svg')}
+        alt="The BrightPath Electric team"
+        class="w-full rounded-md shadow-lg"
+        loading="lazy"
+      />
+    </div>
+  </section>
+
+  <section class="section bg-gray-light">
+    <div class="container-site">
+      <p class="section-kicker">Service area</p>
+      <h2 class="section-title mt-3">Proudly serving the surrounding region</h2>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          site.serviceArea.map((city) => (
+            <li class="flex items-center gap-3 rounded-sm border border-gray-200 bg-white p-4">
+              <Icon name="map-pin" size={20} class="text-electric" aria-hidden="true" />
+              <span class="font-medium">{city}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-6 text-warm">
+        Not listed? Call us — we likely serve you too.
+      </p>
+    </div>
+  </section>
+
+  <CTABanner
+    title="Need an electrician today?"
+    subtext="Get a free, written quote in minutes — or call now and speak to a live electrician."
+    primary={{ label: 'Get a Free Quote', href: '/contact' }}
+  />
+</BaseLayout>

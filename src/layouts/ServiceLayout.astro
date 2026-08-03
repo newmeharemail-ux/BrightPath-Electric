@@ -1,0 +1,148 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import allServices from '../data/services.json';
+import { url } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  slug: string;
+  heroImage: string;
+  heroSubtitle: string;
+  serviceItems: string[];
+  benefits: string[];
+  cta: string;
+  heroEyebrow: string;
+  related?: typeof allServices;
+}
+
+const {
+  title,
+  description,
+  slug,
+  heroImage,
+  heroSubtitle,
+  serviceItems,
+  benefits,
+  cta,
+  heroEyebrow,
+  related = [],
+} = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={url(`/services/${slug}`)}
+  structuredData={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: title,
+    provider: {
+      '@type': 'Electrician',
+      name: site.company.name,
+      telephone: site.company.phone,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.company.address.street,
+        addressLocality: site.company.address.city,
+        addressRegion: site.company.address.state,
+        postalCode: site.company.address.zip,
+        addressCountry: 'US',
+      },
+    },
+    areaServed: site.serviceArea,
+  })}
+>
+  <Hero
+    variant="inner"
+    eyebrow={heroEyebrow}
+    title={title}
+    subtitle={heroSubtitle}
+    primary={{ label: cta, href: '/contact' }}
+    secondary={{ label: '24/7 Emergency', href: site.company.emergencyPhoneHref }}
+  />
+
+  <section class="section">
+    <div class="container-site grid gap-2xl lg:grid-cols-2 lg:items-start">
+      <div>
+        <p class="section-kicker">What we do</p>
+        <h2 class="section-title mt-3">{title}</h2>
+        <p class="mt-5 text-lg leading-relaxed text-warm">{description}</p>
+        <div class="mt-8">
+          <img
+            src={url(heroImage)}
+            alt={`${title} services`}
+            class="w-full rounded-md shadow-md"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xl font-semibold">What's included</h3>
+        <ul class="mt-5 space-y-3">
+          {
+            serviceItems.map((item) => (
+              <li class="flex items-start gap-3 rounded-sm border border-gray-200 bg-gray-light p-4">
+                <Icon name="check" size={20} class="mt-0.5 shrink-0 text-success" aria-hidden="true" />
+                <span class="font-medium">{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-8 rounded-md bg-navy p-6 text-white">
+          <h3 class="text-lg font-semibold">Why it pays to choose us</h3>
+          <ul class="mt-4 space-y-3">
+            {
+              benefits.map((b) => (
+                <li class="flex items-start gap-3">
+                  <Icon name="zap" size={18} class="mt-0.5 shrink-0 text-safety" aria-hidden="true" />
+                  <span class="text-gray-200">{b}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <a href={site.company.phoneHref} class="btn-emergency mt-6 w-full sm:w-auto">
+            <Icon name="phone" size={20} aria-hidden="true" />
+            {site.company.phone}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="section bg-gray-light">
+        <div class="container-site">
+          <h2 class="section-title">Related Services</h2>
+          <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {
+              related.map((s) => (
+                <ServiceCard
+                  icon={s.icon}
+                  title={s.title}
+                  description={s.excerpt}
+                  link={`/services/${s.slug}`}
+                />
+              ))
+            }
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CTABanner
+    title={`Ready to book your ${title.toLowerCase()}?`}
+    subtext="Get a free, no-obligation quote — or call now and we'll walk you through it."
+    primary={{ label: 'Get a Free Quote', href: '/contact' }}
+  />
+</BaseLayout>

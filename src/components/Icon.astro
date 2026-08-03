@@ -1,0 +1,68 @@
+---
+import {
+  ArrowRight,
+  Award,
+  BadgeCheck,
+  Building2,
+  Car,
+  Check,
+  ChevronRight,
+  Circle,
+  Clock,
+  House,
+  Lightbulb,
+  Mail,
+  MapPin,
+  Menu,
+  Phone,
+  ShieldCheck,
+  Siren,
+  Sparkles,
+  Star,
+  Users,
+  Wallet,
+  Wrench,
+  X,
+  Zap,
+} from '@lucide/astro';
+
+const ICONS: Record<string, typeof Zap> = {
+  'arrow-right': ArrowRight,
+  award: Award,
+  'badge-check': BadgeCheck,
+  'building-2': Building2,
+  car: Car,
+  check: Check,
+  'chevron-right': ChevronRight,
+  circle: Circle,
+  clock: Clock,
+  home: House,
+  house: House,
+  lightbulb: Lightbulb,
+  mail: Mail,
+  'map-pin': MapPin,
+  menu: Menu,
+  phone: Phone,
+  'shield-check': ShieldCheck,
+  siren: Siren,
+  sparkles: Sparkles,
+  star: Star,
+  users: Users,
+  wallet: Wallet,
+  wrench: Wrench,
+  x: X,
+  zap: Zap,
+};
+
+interface Props {
+  name: string;
+  size?: number;
+  fill?: string;
+  class?: string;
+}
+
+const { name, size = 24, fill, class: className } = Astro.props;
+const IconComponent = ICONS[name] ?? Circle;
+---
+
+<IconComponent size={size} fill={fill} class={className} aria-hidden="true" />

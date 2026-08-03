@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+import { url } from '../lib/url';
+
+interface Props {
+  theme?: 'light' | 'dark';
+}
+
+const { theme = 'light' } = Astro.props;
+const textClass = theme === 'dark' ? 'text-white' : 'text-navy';
+---
+
+<a href={url('/')} class:list={['inline-flex items-center gap-2', textClass]} aria-label={`${site.company.name} home`}>
+  <span class="flex h-10 w-10 items-center justify-center rounded-md bg-electric text-white">
+    <Icon name="zap" size={24} />
+  </span>
+  <span class="font-heading text-xl font-bold tracking-tight">
+    {site.company.name.replace(' Electric', '')}
+    <span class="text-electric"> Electric</span>
+  </span>
+</a>

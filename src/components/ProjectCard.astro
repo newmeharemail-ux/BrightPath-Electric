@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../lib/url';
+
+interface Meta {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  title: string;
+  location: string;
+  type: string;
+  image: string;
+  meta: Meta[];
+  link: string;
+}
+
+const { title, location, type, image, meta, link } = Astro.props;
+---
+
+<article class="card group flex h-full flex-col overflow-hidden p-0">
+  <a href={url(link)} class="block overflow-hidden" aria-label={`${title} project`}>
+    <img
+      src={url(image)}
+      alt={`${title} — ${location}`}
+      class="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+      loading="lazy"
+    />
+  </a>
+  <div class="flex flex-1 flex-col p-6">
+    <div class="flex items-center justify-between gap-2">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-electric/10 px-3 py-1 text-xs font-semibold text-electric">
+        {type}
+      </span>
+      <span class="inline-flex items-center gap-1 text-sm text-warm">
+        <Icon name="map-pin" size={14} aria-hidden="true" />
+        {location}
+      </span>
+    </div>
+    <h3 class="mt-4 text-lg font-semibold leading-snug">{title}</h3>
+    <dl class="mt-4 space-y-1.5 text-sm">
+      {
+        meta.map((m) => (
+          <div class="flex gap-2">
+            <dt class="w-16 shrink-0 font-medium text-warm">{m.label}</dt>
+            <dd class="text-navy">{m.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <a href={url(link)} class="mt-5 inline-flex items-center gap-1.5 font-semibold text-electric hover:underline">
+      View Details
+      <Icon name="arrow-right" size={16} aria-hidden="true" />
+    </a>
+  </div>
+</article>

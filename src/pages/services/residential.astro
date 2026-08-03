@@ -1,0 +1,22 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+import services from '../../data/services.json';
+
+const service = services.find((s) => s.slug === 'residential');
+const related = services.filter((s) => s.slug !== 'residential');
+
+if (!service) throw new Error('Missing service data: residential');
+---
+
+<ServiceLayout
+  title={service.title}
+  description={service.description}
+  slug={service.slug}
+  heroImage={service.heroImage}
+  heroSubtitle={service.excerpt}
+  serviceItems={service.services}
+  benefits={service.benefits}
+  cta={service.cta}
+  heroEyebrow="Services"
+  related={related}
+/>

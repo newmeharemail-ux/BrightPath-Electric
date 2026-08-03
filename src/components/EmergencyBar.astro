@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+---
+
+<section class="bg-alert text-white" aria-label="Emergency service">
+  <div class="container-site flex flex-col items-center justify-between gap-4 py-4 sm:flex-row sm:py-3">
+    <p class="inline-flex flex-wrap items-center justify-center gap-2 text-center text-base font-semibold sm:justify-start sm:text-left">
+      <Icon name="siren" size={22} aria-hidden="true" />
+      <span>Power out or sparking? Our 24/7 emergency line is answered by a live electrician.</span>
+    </p>
+    <a
+      href={site.company.emergencyPhoneHref}
+      class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-sm bg-white px-5 py-2.5 font-heading font-semibold text-alert transition-colors hover:bg-gray-light"
+    >
+      <Icon name="phone" size={18} aria-hidden="true" />
+      {site.company.emergencyPhone}
+    </a>
+  </div>
+</section>

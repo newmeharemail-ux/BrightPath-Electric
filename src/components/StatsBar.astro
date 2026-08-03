@@ -1,0 +1,80 @@
+---
+interface Stat {
+  value: string;
+  suffix: string;
+  label: string;
+  source: string;
+}
+
+interface Props {
+  stats: Stat[];
+}
+
+const { stats } = Astro.props;
+---
+
+<section class="section bg-gray-light" aria-label="Company statistics">
+  <div class="container-site">
+    <div class="grid gap-8 sm:grid-cols-3">
+      {
+        stats.map((stat) => (
+          <div class="text-center">
+            <p class="font-heading text-4xl font-bold text-navy lg:text-5xl">
+              <span class="stat-value" data-target={stat.value.replace(/[^0-9]/g, '')}>
+                {stat.value.replace(/[^0-9]/g, '')}
+              </span>
+              {stat.suffix}
+            </p>
+            <p class="mt-2 font-heading text-lg font-semibold text-electric">{stat.label}</p>
+            <p class="mt-1 text-sm text-warm">{stat.source}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function animateValue(el: HTMLElement, target: number, duration = 1200) {
+    const start = 0;
+    const increment = target / (duration / 16);
+    const raw = String(target);
+
+    function format(value: number) {
+      return value.toLocaleString('en-US');
+    }
+
+    if (prefersReducedMotion) {
+      el.textContent = raw.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return;
+    }
+
+    let current = start;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      el.textContent = format(Math.floor(current));
+    }, 16);
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const el = entry.target as HTMLElement;
+          const target = Number(el.dataset.target || '0');
+          animateValue(el, target);
+          observer.unobserve(el);
+        }
+      });
+    },
+    { threshold: 0.4 }
+  );
+
+  document.querySelectorAll('.stat-value').forEach((el) => observer.observe(el));
+</script>

@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  title: string;
+  subtext?: string;
+  primary?: { label: string; href: string };
+  phone?: boolean;
+  variant?: 'blue' | 'navy';
+}
+
+const {
+  title,
+  subtext,
+  primary,
+  phone = true,
+  variant = 'navy',
+} = Astro.props;
+
+const bgClass = variant === 'blue' ? 'bg-electric' : 'bg-navy';
+const phoneHref = phone ? 'tel:+15551234567' : undefined;
+---
+
+<section class="section">
+  <div class:list={['container-site rounded-lg px-6 py-16 text-center text-white shadow-xl lg:px-16', bgClass]}>
+    <h2 class="mx-auto max-w-3xl text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl">{title}</h2>
+    {subtext && <p class="mx-auto mt-4 max-w-2xl text-lg text-white/85">{subtext}</p>}
+    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      {primary && (
+        <a href={url(primary.href)} class="btn-white">
+          {primary.label}
+        </a>
+      )}
+      {phone && (
+        <a
+          href={phoneHref}
+          class="inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border-2 border-white/70 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-white hover:text-navy"
+        >
+          <Icon name="phone" size={20} aria-hidden="true" />
+          Call (555) 123-4567
+        </a>
+      )}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+[
+  {
+    "title": "Full Panel Upgrade & Rewire",
+    "location": "Springfield, IL",
+    "type": "Residential",
+    "image": "/images/projects/panel-upgrade.svg",
+    "meta": [
+      { "label": "Client", "value": "Private residence" },
+      { "label": "Scope", "value": "200A panel, full home rewire" }
+    ],
+    "link": "/services/residential"
+  },
+  {
+    "title": "LED Retrofit — 30k sq ft Office",
+    "location": "Lakeview, IL",
+    "type": "Commercial",
+    "image": "/images/projects/led-retrofit.svg",
+    "meta": [
+      { "label": "Client", "value": "Regional office campus" },
+      { "label": "Result", "value": "42% lower lighting load" }
+    ],
+    "link": "/services/commercial"
+  },
+  {
+    "title": "EV Charging Station Install",
+    "location": "Oakdale, IL",
+    "type": "Residential",
+    "image": "/images/projects/ev-charger.svg",
+    "meta": [
+      { "label": "Client", "value": "Private residence" },
+      { "label": "Scope", "value": "Level 2 charger + circuit" }
+    ],
+    "link": "/services/residential"
+  }
+]

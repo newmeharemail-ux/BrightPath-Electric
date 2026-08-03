@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import StatsBar from '../components/StatsBar.astro';
+import TrustBadge from '../components/TrustBadge.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import stats from '../data/stats.json';
+import { url } from '../lib/url';
+
+const values = [
+  {
+    icon: 'shield-check',
+    title: 'Safety First',
+    text: 'Code-compliant work that protects your home and family — always.',
+  },
+  {
+    icon: 'wrench',
+    title: 'Quality Work',
+    text: 'Done right the first time, backed by a workmanship guarantee.',
+  },
+  {
+    icon: 'wallet',
+    title: 'Fair Pricing',
+    text: 'Transparent written quotes. No surprises, no hidden fees.',
+  },
+  {
+    icon: 'siren',
+    title: 'Quick Response',
+    text: 'Fast service, especially when you need us most.',
+  },
+  {
+    icon: 'users',
+    title: 'Local Experts',
+    text: `Serving ${site.company.address.city} and the region for ${site.company.yearsInBusiness} years.`,
+  },
+];
+
+const credentials = [
+  'Licensed & bonded master electricians',
+  'Fully insured — general liability & workers comp',
+  'NEC (National Electrical Code) compliant work',
+  'EPA & OSHA certified team members',
+  'A+ rated with the local Better Business Bureau',
+  'Background-checked, drug-tested technicians',
+];
+---
+
+<BaseLayout
+  title="About Us"
+  description={`Learn about ${site.company.name} — ${site.company.yearsInBusiness} years of trusted, licensed, and insured electrical service for ${site.company.address.city} and beyond.`}
+  canonical={url('/about')}
+  structuredData={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: `About ${site.company.name}`,
+  })}
+>
+  <Hero
+    variant="inner"
+    eyebrow="About us"
+    title={`Your neighbors, your electricians`}
+    subtitle={`For ${site.company.yearsInBusiness} years, ${site.company.name} has delivered safe, honest, quality electrical work to ${site.company.address.city} and the surrounding communities.`}
+    primary={{ label: 'Get a Free Quote', href: '/contact' }}
+    secondary={{ label: '24/7 Emergency', href: site.company.emergencyPhoneHref }}
+  />
+
+  <section class="section">
+    <div class="container-site grid items-center gap-2xl lg:grid-cols-2">
+      <img
+        src={url('/images/about/team.svg')}
+        alt="The BrightPath Electric team"
+        class="w-full rounded-md shadow-md"
+        loading="lazy"
+      />
+      <div>
+        <p class="section-kicker">Our story</p>
+        <h2 class="section-title mt-3">Built on honesty, powered by craftsmanship</h2>
+        <p class="mt-5 leading-relaxed text-warm">
+          {site.company.name} started with a single truck and a simple promise: show up on time, give a fair
+          price, and do work we'd be proud to have in our own homes. That promise still drives every job we
+          take today.
+        </p>
+        <p class="mt-4 leading-relaxed text-warm">
+          From panel upgrades and rewires to commercial retrofits and emergency call-outs, our team treats
+          every project — big or small — with the same care. We explain what's needed in plain language, work
+          clean, and stand behind the result.
+        </p>
+        <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+          {
+            credentials.map((c) => (
+              <li class="flex items-start gap-2">
+                <Icon name="check" size={18} class="mt-0.5 shrink-0 text-success" aria-hidden="true" />
+                <span class="text-sm font-medium">{c}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-gray-light">
+    <div class="container-site">
+      <p class="section-kicker">Our values</p>
+      <h2 class="section-title mt-3">What we stand for</h2>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          values.map((v) => <TrustBadge icon={v.icon} title={v.title} text={v.text} />)
+        }
+      </div>
+    </div>
+  </section>
+
+  <StatsBar stats={stats} />
+
+  <section class="section">
+    <div class="container-site">
+      <p class="section-kicker">Licenses & certifications</p>
+      <h2 class="section-title mt-3">Fully licensed and insured</h2>
+      <p class="mt-4 max-w-2xl text-warm">
+        We're proud to carry {site.company.license}. Insurance and license details are available on request —
+        because we believe trust should be transparent.
+      </p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          credentials.map((c) => (
+            <div class="flex items-start gap-3 rounded-sm border border-gray-200 bg-gray-light p-4">
+              <Icon name="badge-check" size={22} class="shrink-0 text-electric" aria-hidden="true" />
+              <span class="font-medium">{c}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTABanner
+    title="Let's work on your project together"
+    subtext="Get a free, no-obligation quote from a team that actually cares."
+    primary={{ label: 'Get a Free Quote', href: '/contact' }}
+  />
+</BaseLayout>

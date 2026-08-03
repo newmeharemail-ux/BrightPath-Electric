@@ -1,0 +1,47 @@
+{
+  "company": {
+    "name": "BrightPath Electric",
+    "legalName": "BrightPath Electric LLC",
+    "tagline": "Reliable Electrical Services for Your Home & Business",
+    "description": "Licensed, insured, and trusted local electricians serving homes and businesses with quality work and fair pricing.",
+    "phone": "(555) 123-4567",
+    "phoneHref": "tel:+15551234567",
+    "emergencyPhone": "(555) 999-9999",
+    "emergencyPhoneHref": "tel:+15559999999",
+    "email": "hello@brightpathelectric.com",
+    "address": {
+      "street": "123 Main Street",
+      "city": "Springfield",
+      "state": "IL",
+      "zip": "62701"
+    },
+    "hours": [
+      { "days": "Monday – Friday", "time": "7:00 AM – 6:00 PM" },
+      { "days": "Saturday", "time": "8:00 AM – 2:00 PM" },
+      { "days": "Sunday", "time": "Closed" },
+      { "days": "Emergencies", "time": "24/7" }
+    ],
+    "license": "Licensed & Insured · IL Lic. #555-1234",
+    "yearsInBusiness": "15+",
+    "jobsCompleted": "5,000+"
+  },
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Services", "href": "/services" },
+    { "label": "About", "href": "/about" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "social": [
+    { "label": "Facebook", "href": "https://facebook.com/" },
+    { "label": "Instagram", "href": "https://instagram.com/" },
+    { "label": "LinkedIn", "href": "https://linkedin.com/" }
+  ],
+  "serviceArea": [
+    "Springfield",
+    "Sherwood",
+    "Lakeview",
+    "Oakdale",
+    "Maplewood",
+    "Riverside"
+  ]
+}

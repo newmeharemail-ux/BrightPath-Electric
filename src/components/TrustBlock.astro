@@ -1,0 +1,36 @@
+---
+import TrustBadge from './TrustBadge.astro';
+
+const badges = [
+  {
+    icon: 'badge-check',
+    title: 'Licensed & Insured',
+    text: 'Fully licensed, bonded, and insured for every job, large or small.',
+  },
+  {
+    icon: 'shield-check',
+    title: 'Safety First',
+    text: 'Every install follows code and safety best practices — your home protected.',
+  },
+  {
+    icon: 'award',
+    title: 'Quality Guaranteed',
+    text: 'Backed by our workmanship guarantee. Done right the first time.',
+  },
+  {
+    icon: 'wallet',
+    title: 'Fair, Transparent Pricing',
+    text: 'Written quotes before work begins. No surprises, no hidden fees.',
+  },
+];
+---
+
+<section class="section">
+  <div class="container-site">
+    <p class="section-kicker">Why choose us</p>
+    <h2 class="section-title mt-3 max-w-2xl">Licensed electricians you can trust, on time and on budget</h2>
+    <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {badges.map((b) => <TrustBadge {...b} />)}
+    </div>
+  </div>
+</section>

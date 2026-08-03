@@ -1,0 +1,122 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+import { url } from '../lib/url';
+
+const nav = site.nav;
+---
+
+<header class="sticky top-0 z-40 w-full bg-white shadow-md">
+  <div class="bg-navy text-white">
+    <div class="container-site flex h-10 items-center justify-between text-sm">
+      <a
+        href={site.company.phoneHref}
+        class="inline-flex items-center gap-2 font-semibold hover:text-safety"
+      >
+        <Icon name="phone" size={16} aria-hidden="true" />
+        <span class="hidden sm:inline">Call Us:</span>
+        {site.company.phone}
+      </a>
+      <div class="inline-flex items-center gap-2">
+        <span class="inline-flex items-center gap-2">
+          <Icon name="siren" size={16} class="text-safety" aria-hidden="true" />
+          <span class="hidden font-semibold md:inline">24/7 Emergency Service</span>
+          <a
+            href={site.company.emergencyPhoneHref}
+            class="font-semibold text-safety hover:underline"
+          >
+            {site.company.emergencyPhone}
+          </a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-site flex h-14 items-center justify-between gap-4 md:h-16">
+    <Logo />
+
+    <nav class="hidden md:block" aria-label="Primary">
+      <ul class="flex items-center gap-8">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={url(item.href)}
+                class:list={[
+                  'text-base font-medium text-navy transition-colors hover:text-electric',
+                  Astro.url.pathname === url(item.href) ||
+                  (item.href !== '/' && Astro.url.pathname.startsWith(url(item.href)))
+                    ? 'text-electric'
+                    : '',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href={url('/contact')} class="btn-primary hidden sm:inline-flex">
+        Get a Free Quote
+      </a>
+      <button
+        id="menu-toggle"
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-gray-200 text-navy md:hidden"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+      >
+        <span id="menu-icon-open"><Icon name="menu" size={24} /></span>
+        <span id="menu-icon-close" class="hidden"><Icon name="x" size={24} /></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-gray-200 bg-white md:hidden">
+    <nav aria-label="Mobile">
+      <ul class="container-site flex flex-col py-4">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={url(item.href)}
+                class="block rounded-sm px-2 py-3 text-base font-medium text-navy hover:bg-gray-light"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="mt-2 px-2">
+          <a href={url('/contact')} class="btn-primary w-full">Get a Free Quote</a>
+        </li>
+        <li class="mt-2 px-2">
+          <a href={site.company.phoneHref} class="btn-secondary w-full">
+            <Icon name="phone" size={20} aria-hidden="true" />
+            {site.company.phone}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    menu?.classList.toggle('hidden');
+    iconOpen?.classList.toggle('hidden');
+    iconClose?.classList.toggle('hidden');
+  });
+</script>

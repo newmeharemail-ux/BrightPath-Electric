@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  quote: string;
+  name: string;
+  location: string;
+  rating: number;
+}
+
+const { quote, name, location, rating } = Astro.props;
+const stars = Array.from({ length: 5 }, (_, i) => i < rating);
+---
+
+<figure class="card flex h-full flex-col bg-white">
+  <div class="flex gap-1 text-safety" aria-label={`Rated ${rating} out of 5 stars`}>
+    {stars.map((filled) => (
+      <Icon
+        name="star"
+        size={18}
+        fill={filled ? 'currentColor' : 'none'}
+        aria-hidden="true"
+      />
+    ))}
+  </div>
+  <blockquote class="mt-4 flex-1 text-warm leading-relaxed">&ldquo;{quote}&rdquo;</blockquote>
+  <figcaption class="mt-5 border-t border-gray-light pt-4">
+    <p class="font-heading font-semibold text-navy">{name}</p>
+    <p class="text-sm text-warm">{location}</p>
+  </figcaption>
+</figure>
